@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday !!</title>
+    <style>
+        :root{
+            --bg-color: #fce4ec;
+            --envelope-color: #ff8a80;
+            --envelope-flap: #ff5252;
+            --card-color: #fff;
+            --text-color: #5d4037;
+            
+            --env-width: 300px;
+            --env-height: 200px;
+        }
+
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .cat-container{
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .floating-cat{
+            position: absolute;
+            font-size: 24px;
+            opacity: 0.6;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp{
+            0%{ transform: translateY(110vh) rotate(0deg); opacity: 0; }
+            10%{ opacity: 0.7; }
+            90%{ opacity: 0.7; }
+            100%{ transform: translateY(-10vh) rotate(20deg); opacity: 0; }
+        }
+
+        .container{
+            position: relative;
+            z-index: 10;
+            width: var(--env-width);
+            height: var(--env-height);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        @media (min-width: 768px){
+            .container{
+                transform: scale(1.5);
+            }
+        }
+
+        .envelope-wrapper{
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s ease;
+        }
+
+        .envelope-back{
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--envelope-color);
+            border-radius: 0 0 10px 10px;
+            z-index: 1; 
+        }
+
+        .envelope-front{
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 0 calc(var(--env-width) / 2) 130px calc(var(--env-width) / 2);
+            border-color: transparent transparent var(--envelope-flap) transparent;
+            z-index: 10;
+            border-radius: 0 0 10px 10px;
+            pointer-events: none;
+        }
+
+        .envelope-top{
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 140px calc(var(--env-width) / 2) 0 calc(var(--env-width) / 2);
+            border-color: var(--envelope-flap) transparent transparent transparent;
+            z-index: 20;
+            transform-origin: top;
+            transition: transform 0.6s ease, z-index 0.2s;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .heart-seal{
+            position: absolute;
+            top: -85px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 35px;
+            color: #d32f2f;
+            transition: opacity 0.3s ease;
+            animation: pulse 1.5s infinite;
+        }
+
+        .card{
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%) translateY(0); 
+            width: 90%; 
+            height: 90%;
+            background-color: var(--card-color);
+            border-radius: 5px;
+            padding: 20px;
+            box-sizing: border-box;
+            z-index: 5;
+            transition: transform 0.6s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card h2{
+            margin: 0 0 10px 0;
+            font-size: 1.4rem;
+            color: #d81b60;
+        }
+
+        .card p{
+            margin: 0 0 0 0;
+            font-size: 0.50rem;
+            color: var(--text-color);
+            line-height: 1.4;
+        }
+
+        .footer-names{
+            position: absolute;
+            bottom: 12px; 
+            left: 0;
+            width: 100%;
+            padding: 0 15px; 
+            box-sizing: border-box;
+            display: flex;
+            justify-content: space-between; 
+            font-size: 0.8rem;
+            color: #888;
+            font-style: italic;
+            font-family: 'Brush Script MT', cursive, sans-serif;
+        }
+
+        .container.open .envelope-top{
+            transform: rotateX(180deg);
+            z-index: 0;
+            transition: transform 0.6s ease, z-index 0.1s linear 0.2s;
+        }
+
+        .container.open .card{
+            transform: translateX(-50%) translateY(-150px);
+            z-index: 5; 
+            transition: transform 0.8s ease 0.4s;
+        }
+
+        .container.open .envelope-wrapper{
+            transform: translateY(100px);
+        }
+
+        .container.open .heart-seal{ opacity: 0; }
+
+        .flower{
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            z-index: 15;
+            transform: scale(0);
+            pointer-events: none;
+            opacity: 0;
+        }
+        .container.open .flower{
+            opacity: 1;
+            transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
+        }
+        
+        .flower::before{ content: '🌸'; font-size: 35px; display: block; }
+        .flower.type2::before{ content: '🌺'; }
+        .flower.type3::before{ content: '🌷'; }
+        .flower.type4::before{ content: '🌷'; }
+
+        @keyframes pulse{
+            0%{ transform: translateX(-50%) scale(1); }
+            50%{ transform: translateX(-50%) scale(1.2); }
+            100%{ transform: translateX(-50%) scale(1); }
+        }
+
+        .tap-instruction{
+            position: absolute;
+            bottom: -60px;
+            width: 100%;
+            text-align: center;
+            color: #888;
+            font-size: 0.9rem;
+            transition: opacity 1s ease;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="cat-container" id="catContainer"></div>
+
+    <div class="container" id="envelope">
+        <div class="envelope-wrapper">
+            <div class="envelope-back"></div>
+            
+            <div class="card">
+                <h2>お誕生日おめでとう ！！</h2>
+                <p>去年は誕生日のお祝いでお祝いしたのに、今日こんなに親しくなれるなんて思ってもみませんでした！これからもずっと仲良く、あなたが望むことを成し遂げて、悪いことから遠ざかり、いつも健康でいられるよう願っています！ご迷惑をおかけしてすみません😭😭</p>
+                <p style="font-size: 10px; margin-top:10px;">😽❤️</p>
+                
+                <div class="footer-names">
+                    <span>のために: ねね </span> <span>から : アサラ</span>     </div>
+            </div>
+
+            <div class="envelope-front"></div>
+            
+            <div class="envelope-top">
+                <div class="heart-seal">💌</div>
+            </div>
+        </div>
+        <div class="tap-instruction">タップして開きます</div>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="Heaven - Persona 4.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const envelope = document.getElementById('envelope');
+        const catContainer = document.getElementById('catContainer');
+        const instruction = document.querySelector('.tap-instruction');
+        const music = document.getElementById('bgMusic'); 
+        
+        let flowers = [];
+
+        envelope.addEventListener('click', () =>{
+            envelope.classList.toggle('open');
+            const isOpen = envelope.classList.contains('open');
+
+            if (isOpen){
+                music.play().catch(error =>{
+                    console.log("Autoplay dicegah oleh browser, perlu interaksi user.", error);
+                });
+
+                instruction.style.opacity = '0';
+                createFlowers();
+            }else{
+                music.pause();
+                music.currentTime = 0; 
+
+                removeFlowers();
+            }
+        });
+
+        function createFlowers(){
+            removeFlowers();
+            const positions = [
+                [-60, -180, 1], [300, -180, 2], 
+                [-40, -60, 3], [320, -60, 4],    
+                [20, -220, 2], [240, -220, 1],
+            ];
+            positions.forEach((pos, index) =>{
+                const flower = document.createElement('div');
+                flower.classList.add('flower');
+                if (pos[2] === 2) flower.classList.add('type2');
+                if (pos[2] === 3) flower.classList.add('type3');
+                if (pos[2] === 4) flower.classList.add('type4');
+                flower.style.left = pos[0] + 'px';
+                flower.style.top = pos[1] + 'px';
+                envelope.appendChild(flower);
+                flowers.push(flower);
+                setTimeout(() =>{
+                    flower.style.transform = `scale(${1 + Math.random() * 0.3}) rotate(${Math.random() * 30 - 15}deg)`;
+                }, 500 + (index * 100));
+            });
+        }
+
+        function removeFlowers(){
+            flowers.forEach(flower =>{
+                if(flower.parentNode) flower.parentNode.removeChild(flower);
+            });
+            flowers = [];
+        }
+
+        function createFloatingCats(){
+            const catEmojis = ['🐱', '😸', '😺', '😻', '🐈'];
+            const catCount = 12; 
+            for (let i = 0; i < catCount; i++){
+                const cat = document.createElement('div');
+                cat.classList.add('floating-cat');
+                cat.innerText = catEmojis[Math.floor(Math.random() * catEmojis.length)];
+                cat.style.left = Math.random() * 100 + '%';
+                const size = Math.random() * 20 + 20;
+                cat.style.fontSize = size + 'px';
+                const duration = Math.random() * 10 + 10;
+                cat.style.animationDuration = duration + 's';
+                const delay = Math.random() * 15;
+                cat.style.animationDelay = '-' + delay + 's';
+                catContainer.appendChild(cat);
+            }
+        }
+        createFloatingCats();
+    </script>
+</body>
+</html>
